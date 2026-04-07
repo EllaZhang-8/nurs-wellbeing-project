@@ -900,19 +900,7 @@
   ];
 
   function buildCardMarkup(index, label) {
-    return (
-      '<div class="card-placeholder" id="bp'    + index + '"><strong>' + label + '</strong><span>Upload your photo</span></div>' +
-      '<div class="card-upload-panel" id="panel' + index + '">' +
-        '<div class="card-upload-copy" id="copy' + index + '">' + label +
-          '<small>Choose one clean photo for this card</small></div>' +
-        '<label class="upload-label">Choose photo' +
-          '<input id="file' + index + '" type="file" accept="image/*" onchange="loadCard(this,' + index + ')">' +
-        '</label>' +
-      '</div>' +
-      '<div class="card-actions">' +
-        '<button class="mini-btn" type="button" onclick="clearCard(event,' + index + ')">Remove</button>' +
-      '</div>'
-    );
+    return '<img src="' + defaultGalleryImages[index] + '" alt="' + label + '">';
   }
 
   const grid      = document.getElementById('galleryGrid');
@@ -937,13 +925,7 @@
   // ─── 3. DOM helpers ─────────────────────────────────────────────────────────
   function showCardImage(i, src) {
     const card  = document.getElementById('card'  + i);
-    const bp    = document.getElementById('bp'    + i);
-    const panel = document.getElementById('panel' + i);
-    const copy  = document.getElementById('copy'  + i);
     if (!card) return;
-    if (bp)    bp.style.display    = 'none';
-    if (panel) panel.style.display = 'none';
-    if (copy)  copy.style.display  = 'none';
     let img = card.querySelector('img');
     if (!img) { img = document.createElement('img'); card.insertBefore(img, card.firstChild); }
     img.src = src;
@@ -1030,8 +1012,7 @@
   async function restoreSavedContent() {
     // Gallery cards
     for (let i = 0; i < 6; i++) {
-      const src = await getAsset('wellbeing-card-' + i);
-      showCardImage(i, src || defaultGalleryImages[i]);
+      showCardImage(i, defaultGalleryImages[i]);
     }
 
     // Description textarea
