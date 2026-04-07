@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Closing Poem</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Manrope', sans-serif;
+    color: #2d2137;
+    background:
+      radial-gradient(circle at top, rgba(255,255,255,0.28), transparent 32%),
+      linear-gradient(180deg, #e8e0f4 0%, #cbb8e2 100%);
+    min-height: 100vh;
+  }
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5vw;
+    background: rgba(232,224,244,0.88);
+    border-bottom: 1px solid rgba(45,33,55,0.12);
+    position: sticky;
+    top: 0;
+  }
+  .brand, h1, h2 {
+    font-family: 'Cormorant Garamond', serif;
+  }
+  .brand { font-size: 1.6rem; color: #654886; text-decoration: none; }
+  .links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .links a { text-decoration: none; color: #563c73; text-transform: uppercase; letter-spacing: 0.11em; font-size: 0.74rem; }
+  main { width: min(1000px, calc(100% - 1.4rem)); margin: 0 auto; padding: 2rem 0 4rem; }
+  .panel {
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(45,33,55,0.12);
+    border-radius: 30px;
+    box-shadow: 0 18px 40px rgba(71, 52, 92, 0.14);
+    padding: 2rem;
+    margin-bottom: 1.2rem;
+  }
+  h1 { font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 0.7rem; }
+  .intro { color: #5d4c6b; line-height: 1.8; max-width: 44rem; }
+  .poem {
+    text-align: center;
+    padding: 3rem 1rem;
+  }
+  .poem h2 { font-size: 2.6rem; margin-bottom: 1.3rem; }
+  .poem p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 2.5vw, 2rem);
+    line-height: 1.8;
+    color: #442f57;
+    white-space: pre-line;
+  }
+  textarea {
+    width: 100%;
+    min-height: 220px;
+    resize: vertical;
+    border: 1px solid rgba(45,33,55,0.14);
+    border-radius: 22px;
+    background: rgba(255,255,255,0.78);
+    padding: 1.2rem;
+    font: inherit;
+    line-height: 1.8;
+    color: #2d2137;
+    outline: none;
+  }
+  textarea:focus { border-color: rgba(101,72,134,0.4); }
+  .hint { color: #5d4c6b; margin-bottom: 0.8rem; line-height: 1.7; }
+  .actions {
+    margin-top: 1rem;
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+  button, .back {
+    border: none;
+    border-radius: 999px;
+    padding: 0.8rem 1.15rem;
+    background: #654886;
+    color: white;
+    cursor: pointer;
+    text-decoration: none;
+  }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/Users/ella/Documents/New project/index.html">Wellbeing Portfolio</a>
+  <div class="links">
+    <a href="/Users/ella/Documents/New project/index.html">Home</a>
+    <a href="/Users/ella/Documents/New project/nature.html">Nature</a>
+    <a href="/Users/ella/Documents/New project/connection.html">Connection</a>
+    <a href="/Users/ella/Documents/New project/light.html">Light</a>
+  </div>
+</nav>
+<main>
+  <section class="panel">
+    <h1>Closing Poem</h1>
+    <p class="intro">This final page gives your project a reflective ending. I included a poem you can keep, edit, or completely replace with your own writing.</p>
+  </section>
+
+  <section class="panel poem">
+    <h2>What Wellbeing Means to Me</h2>
+    <p id="poemView">In quiet light, I find my way,
+In leaves and skies, in the pause of day.
+In caring hands and voices near,
+I learn that strength can still be gentle here.
+
+Wellbeing lives in moments small,
+A step, a breath, a rise after a fall.
+Not perfect days, but hope that stays,
+A steady heart through changing ways.</p>
+  </section>
+
+  <section class="panel">
+    <p class="hint">Edit the poem below if you want your own ending. Your preview will save it automatically in the browser.</p>
+    <textarea id="poemEditor" oninput="updatePoem()">In quiet light, I find my way,
+In leaves and skies, in the pause of day.
+In caring hands and voices near,
+I learn that strength can still be gentle here.
+
+Wellbeing lives in moments small,
+A step, a breath, a rise after a fall.
+Not perfect days, but hope that stays,
+A steady heart through changing ways.</textarea>
+    <div class="actions">
+      <button type="button" onclick="resetPoem()">Reset sample poem</button>
+      <a class="back" href="/Users/ella/Documents/New project/index.html">Back to Home</a>
+    </div>
+  </section>
+</main>
+<script>
+  const defaultPoem = `In quiet light, I find my way,
+In leaves and skies, in the pause of day.
+In caring hands and voices near,
+I learn that strength can still be gentle here.
+
+Wellbeing lives in moments small,
+A step, a breath, a rise after a fall.
+Not perfect days, but hope that stays,
+A steady heart through changing ways.`;
+
+  const saved = localStorage.getItem('wellbeing-poem');
+  if (saved) {
+    document.getElementById('poemEditor').value = saved;
+    document.getElementById('poemView').textContent = saved;
+  }
+
+  function updatePoem() {
+    const text = document.getElementById('poemEditor').value;
+    document.getElementById('poemView').textContent = text;
+    localStorage.setItem('wellbeing-poem', text);
+  }
+
+  function resetPoem() {
+    document.getElementById('poemEditor').value = defaultPoem;
+    document.getElementById('poemView').textContent = defaultPoem;
+    localStorage.setItem('wellbeing-poem', defaultPoem);
+  }
+</script>
+</body>
+</html>

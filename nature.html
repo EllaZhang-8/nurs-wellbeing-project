@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nature and Calm</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Manrope', sans-serif;
+    color: #24311a;
+    background: linear-gradient(180deg, #eff6e5 0%, #dce9c7 100%);
+  }
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5vw;
+    background: rgba(239,246,229,0.9);
+    border-bottom: 1px solid rgba(36,49,26,0.12);
+    position: sticky;
+    top: 0;
+  }
+  .brand, h1, h2 { font-family: 'Cormorant Garamond', serif; }
+  .brand { font-size: 1.6rem; color: #56703a; text-decoration: none; }
+  .links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .links a { text-decoration: none; color: #445636; text-transform: uppercase; letter-spacing: 0.11em; font-size: 0.74rem; }
+  main { width: min(1100px, calc(100% - 1.4rem)); margin: 0 auto; padding: 2rem 0 4rem; }
+  .hero, .panel {
+    background: rgba(255,255,255,0.68);
+    border: 1px solid rgba(36,49,26,0.12);
+    border-radius: 28px;
+    box-shadow: 0 18px 40px rgba(58, 76, 43, 0.12);
+  }
+  .hero { padding: 2.2rem; margin-bottom: 1.2rem; }
+  h1 { font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 0.7rem; }
+  .hero p { color: #526447; line-height: 1.8; max-width: 42rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .panel { padding: 1rem; }
+  .frame {
+    position: relative;
+    min-height: 260px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #dfeccc 0%, #adc27f 100%);
+  }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .frame input { position: absolute; inset: 0; opacity: 0; cursor: pointer; z-index: 5; }
+  .placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+    color: #335026;
+  }
+  .placeholder strong { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; }
+  .actions {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 6;
+  }
+  button {
+    border: none;
+    border-radius: 999px;
+    padding: 0.6rem 0.95rem;
+    background: rgba(36,49,26,0.8);
+    color: white;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.7rem;
+  }
+  h2 { font-size: 2rem; margin: 0.9rem 0 0.4rem; }
+  .panel p { color: #526447; line-height: 1.7; }
+  .next {
+    margin-top: 1.4rem;
+    text-align: right;
+  }
+  .next a {
+    display: inline-block;
+    text-decoration: none;
+    background: #56703a;
+    color: white;
+    padding: 0.85rem 1.2rem;
+    border-radius: 999px;
+  }
+  @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/Users/ella/Documents/New project/index.html">Wellbeing Portfolio</a>
+  <div class="links">
+    <a href="/Users/ella/Documents/New project/index.html">Home</a>
+    <a href="/Users/ella/Documents/New project/connection.html">Connection</a>
+    <a href="/Users/ella/Documents/New project/light.html">Light</a>
+    <a href="/Users/ella/Documents/New project/poem.html">Poem</a>
+  </div>
+</nav>
+<main>
+  <section class="hero">
+    <h1>Nature and Calm</h1>
+    <p>This page shows the peaceful side of my wellbeing. Nature helps me feel quiet, balanced, and restored. These photos can include trees, leaves, flowers, skies, water, or any place that helps you feel calm.</p>
+  </section>
+  <section class="grid">
+    <article class="panel">
+      <div class="frame" id="nature1">
+        <div class="placeholder" id="nature1ph"><strong>Photo One</strong><span>A peaceful outdoor scene</span></div>
+        <input type="file" accept="image/*" onchange="loadImage(this, 'nature1', 'nature1ph', 'nature-1')">
+        <div class="actions"><button type="button" onclick="clearImage('nature1', 'nature1ph', 'nature-1')">Remove</button></div>
+      </div>
+      <h2>Stillness</h2>
+      <p>A quiet image can show how wellbeing lives in silence, breathing space, and simple beauty.</p>
+    </article>
+    <article class="panel">
+      <div class="frame" id="nature2">
+        <div class="placeholder" id="nature2ph"><strong>Photo Two</strong><span>Plants, flowers, or landscape</span></div>
+        <input type="file" accept="image/*" onchange="loadImage(this, 'nature2', 'nature2ph', 'nature-2')">
+        <div class="actions"><button type="button" onclick="clearImage('nature2', 'nature2ph', 'nature-2')">Remove</button></div>
+      </div>
+      <h2>Grounding</h2>
+      <p>Natural places remind me to slow down and reconnect with the present moment.</p>
+    </article>
+    <article class="panel">
+      <div class="frame" id="nature3">
+        <div class="placeholder" id="nature3ph"><strong>Photo Three</strong><span>Light through leaves or sky</span></div>
+        <input type="file" accept="image/*" onchange="loadImage(this, 'nature3', 'nature3ph', 'nature-3')">
+        <div class="actions"><button type="button" onclick="clearImage('nature3', 'nature3ph', 'nature-3')">Remove</button></div>
+      </div>
+      <h2>Breathing Room</h2>
+      <p>Open spaces can represent the emotional room we need to rest, think, and heal.</p>
+    </article>
+  </section>
+  <div class="next"><a href="/Users/ella/Documents/New project/connection.html">Next page: Connection and Care</a></div>
+</main>
+<script>
+  ['nature-1','nature-2','nature-3'].forEach(function(key, index) {
+    const id = 'nature' + (index + 1);
+    restoreImage(id, id + 'ph', key);
+  });
+
+  function loadImage(input, frameId, placeholderId, key) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      setImage(frameId, placeholderId, event.target.result);
+      localStorage.setItem(key, event.target.result);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function setImage(frameId, placeholderId, src) {
+    const frame = document.getElementById(frameId);
+    const placeholder = document.getElementById(placeholderId);
+    if (placeholder) placeholder.style.display = 'none';
+    let img = frame.querySelector('img');
+    if (!img) {
+      img = document.createElement('img');
+      frame.insertBefore(img, frame.firstChild);
+    }
+    img.src = src;
+  }
+
+  function clearImage(frameId, placeholderId, key) {
+    const frame = document.getElementById(frameId);
+    const img = frame.querySelector('img');
+    const input = frame.querySelector('input[type="file"]');
+    const placeholder = document.getElementById(placeholderId);
+    if (img) img.remove();
+    if (input) input.value = '';
+    if (placeholder) placeholder.style.display = 'flex';
+    localStorage.removeItem(key);
+  }
+
+  function restoreImage(frameId, placeholderId, key) {
+    const saved = localStorage.getItem(key);
+    if (saved) setImage(frameId, placeholderId, saved);
+  }
+</script>
+</body>
+</html>

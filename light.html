@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Light and Hope</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Manrope', sans-serif;
+    color: #413219;
+    background: linear-gradient(180deg, #fff7df 0%, #f0d37c 100%);
+  }
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5vw;
+    background: rgba(255,247,223,0.9);
+    border-bottom: 1px solid rgba(65,50,25,0.12);
+    position: sticky;
+    top: 0;
+  }
+  .brand, h1, h2 { font-family: 'Cormorant Garamond', serif; }
+  .brand { font-size: 1.6rem; color: #9d7710; text-decoration: none; }
+  .links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .links a { text-decoration: none; color: #765b13; text-transform: uppercase; letter-spacing: 0.11em; font-size: 0.74rem; }
+  main { width: min(1100px, calc(100% - 1.4rem)); margin: 0 auto; padding: 2rem 0 4rem; }
+  .hero, .panel {
+    background: rgba(255,255,255,0.74);
+    border: 1px solid rgba(65,50,25,0.12);
+    border-radius: 28px;
+    box-shadow: 0 18px 40px rgba(122, 94, 26, 0.12);
+  }
+  .hero { padding: 2.2rem; margin-bottom: 1.2rem; }
+  h1 { font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 0.7rem; }
+  .hero p { color: #735f2c; line-height: 1.8; max-width: 42rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .panel { padding: 1rem; }
+  .frame {
+    position: relative;
+    min-height: 260px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #fff1ba 0%, #ddb555 100%);
+  }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .frame input { position: absolute; inset: 0; opacity: 0; cursor: pointer; z-index: 5; }
+  .placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+    color: #70520c;
+  }
+  .placeholder strong { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; }
+  .actions {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 6;
+  }
+  button {
+    border: none;
+    border-radius: 999px;
+    padding: 0.6rem 0.95rem;
+    background: rgba(65,50,25,0.8);
+    color: white;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.7rem;
+  }
+  h2 { font-size: 2rem; margin: 0.9rem 0 0.4rem; }
+  .panel p { color: #735f2c; line-height: 1.7; }
+  .next {
+    margin-top: 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .next a {
+    display: inline-block;
+    text-decoration: none;
+    background: #9d7710;
+    color: white;
+    padding: 0.85rem 1.2rem;
+    border-radius: 999px;
+  }
+  @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/Users/ella/Documents/New project/index.html">Wellbeing Portfolio</a>
+  <div class="links">
+    <a href="/Users/ella/Documents/New project/index.html">Home</a>
+    <a href="/Users/ella/Documents/New project/nature.html">Nature</a>
+    <a href="/Users/ella/Documents/New project/connection.html">Connection</a>
+    <a href="/Users/ella/Documents/New project/poem.html">Poem</a>
+  </div>
+</nav>
+<main>
+  <section class="hero">
+    <h1>Light and Hope</h1>
+    <p>This page focuses on light as a symbol of hope, healing, and possibility. These photos can include sunrise, windows, shadows, warm tones, or any scene that suggests comfort, change, or optimism.</p>
+  </section>
+  <section class="grid">
+    <article class="panel">
+      <div class="frame" id="light1">
+        <div class="placeholder" id="light1ph"><strong>Photo One</strong><span>Sunrise, sky, or glowing scene</span></div>
+        <input type="file" accept="image/*" onchange="loadImage(this, 'light1', 'light1ph', 'light-1')">
+        <div class="actions"><button type="button" onclick="clearImage('light1', 'light1ph', 'light-1')">Remove</button></div>
+      </div>
+      <h2>Hope</h2>
+      <p>Light can symbolize the strength to move forward, even when life feels uncertain or heavy.</p>
+    </article>
+    <article class="panel">
+      <div class="frame" id="light2">
+        <div class="placeholder" id="light2ph"><strong>Photo Two</strong><span>A detail that feels warm or bright</span></div>
+        <input type="file" accept="image/*" onchange="loadImage(this, 'light2', 'light2ph', 'light-2')">
+        <div class="actions"><button type="button" onclick="clearImage('light2', 'light2ph', 'light-2')">Remove</button></div>
+      </div>
+      <h2>Renewal</h2>
+      <p>A bright image can show the feeling of starting again, healing, and finding energy in a new day.</p>
+    </article>
+    <article class="panel">
+      <div class="frame" id="light3">
+        <div class="placeholder" id="light3ph"><strong>Photo Three</strong><span>Open sky, path, or hopeful view</span></div>
+        <input type="file" accept="image/*" onchange="loadImage(this, 'light3', 'light3ph', 'light-3')">
+        <div class="actions"><button type="button" onclick="clearImage('light3', 'light3ph', 'light-3')">Remove</button></div>
+      </div>
+      <h2>Possibility</h2>
+      <p>These moments remind me that wellbeing is not fixed. It can grow, return, and open into something new.</p>
+    </article>
+  </section>
+  <div class="next">
+    <a href="/Users/ella/Documents/New project/connection.html">Back: Connection and Care</a>
+    <a href="/Users/ella/Documents/New project/poem.html">Next: Final Poem</a>
+  </div>
+</main>
+<script>
+  ['light-1','light-2','light-3'].forEach(function(key, index) {
+    const id = 'light' + (index + 1);
+    restoreImage(id, id + 'ph', key);
+  });
+
+  function loadImage(input, frameId, placeholderId, key) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      setImage(frameId, placeholderId, event.target.result);
+      localStorage.setItem(key, event.target.result);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function setImage(frameId, placeholderId, src) {
+    const frame = document.getElementById(frameId);
+    const placeholder = document.getElementById(placeholderId);
+    if (placeholder) placeholder.style.display = 'none';
+    let img = frame.querySelector('img');
+    if (!img) {
+      img = document.createElement('img');
+      frame.insertBefore(img, frame.firstChild);
+    }
+    img.src = src;
+  }
+
+  function clearImage(frameId, placeholderId, key) {
+    const frame = document.getElementById(frameId);
+    const img = frame.querySelector('img');
+    const input = frame.querySelector('input[type="file"]');
+    const placeholder = document.getElementById(placeholderId);
+    if (img) img.remove();
+    if (input) input.value = '';
+    if (placeholder) placeholder.style.display = 'flex';
+    localStorage.removeItem(key);
+  }
+
+  function restoreImage(frameId, placeholderId, key) {
+    const saved = localStorage.getItem(key);
+    if (saved) setImage(frameId, placeholderId, saved);
+  }
+</script>
+</body>
+</html>

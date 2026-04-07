@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Connection and Care</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Manrope', sans-serif;
+    color: #41281f;
+    background: linear-gradient(180deg, #fcf1ea 0%, #f1d2c1 100%);
+  }
+  nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5vw;
+    background: rgba(252,241,234,0.9);
+    border-bottom: 1px solid rgba(65,40,31,0.12);
+    position: sticky;
+    top: 0;
+  }
+  .brand, h1, h2 { font-family: 'Cormorant Garamond', serif; }
+  .brand { font-size: 1.6rem; color: #9d5b45; text-decoration: none; }
+  .links { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .links a { text-decoration: none; color: #78493a; text-transform: uppercase; letter-spacing: 0.11em; font-size: 0.74rem; }
+  main { width: min(1100px, calc(100% - 1.4rem)); margin: 0 auto; padding: 2rem 0 4rem; }
+  .hero, .panel {
+    background: rgba(255,255,255,0.7);
+    border: 1px solid rgba(65,40,31,0.12);
+    border-radius: 28px;
+    box-shadow: 0 18px 40px rgba(104, 69, 56, 0.12);
+  }
+  .hero { padding: 2.2rem; margin-bottom: 1.2rem; }
+  h1 { font-size: clamp(3rem, 6vw, 5rem); margin-bottom: 0.7rem; }
+  .hero p { color: #7b5a4b; line-height: 1.8; max-width: 42rem; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+  }
+  .panel { padding: 1rem; }
+  .frame {
+    position: relative;
+    min-height: 260px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #f6ddd0 0%, #dbab95 100%);
+  }
+  .frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .frame input { position: absolute; inset: 0; opacity: 0; cursor: pointer; z-index: 5; }
+  .placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 1rem;
+    color: #713f30;
+  }
+  .placeholder strong { font-family: 'Cormorant Garamond', serif; font-size: 1.45rem; }
+  .actions {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    z-index: 6;
+  }
+  button {
+    border: none;
+    border-radius: 999px;
+    padding: 0.6rem 0.95rem;
+    background: rgba(65,40,31,0.8);
+    color: white;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-size: 0.7rem;
+  }
+  h2 { font-size: 2rem; margin: 0.9rem 0 0.4rem; }
+  .panel p { color: #7b5a4b; line-height: 1.7; }
+  .next {
+    margin-top: 1.4rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .next a {
+    display: inline-block;
+    text-decoration: none;
+    background: #9d5b45;
+    color: white;
+    padding: 0.85rem 1.2rem;
+    border-radius: 999px;
+  }
+  @media (max-width: 850px) { .grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="/Users/ella/Documents/New project/index.html">Wellbeing Portfolio</a>
+  <div class="links">
+    <a href="/Users/ella/Documents/New project/index.html">Home</a>
+    <a href="/Users/ella/Documents/New project/nature.html">Nature</a>
+    <a href="/Users/ella/Documents/New project/light.html">Light</a>
+    <a href="/Users/ella/Documents/New project/poem.html">Poem</a>
+  </div>
+</nav>
+<main>
+  <section class="hero">
+    <h1>Connection and Care</h1>
+    <p>This page represents the people and relationships that support my wellbeing. These photos can show family, friends, shared spaces, kindness, community, or the feeling of being cared for and understood.</p>
+  </section>
+  <section class="grid">
+    <article class="panel">
+      <div class="frame" id="connection1">
+        <div class="placeholder" id="connection1ph"><strong>Photo One</strong><span>People, friendship, or shared joy</span></div>
+        <input type="file" accept="image/*" onchange="loadImage(this, 'connection1', 'connection1ph', 'connection-1')">
+        <div class="actions"><button type="button" onclick="clearImage('connection1', 'connection1ph', 'connection-1')">Remove</button></div>
+      </div>
+      <h2>Support</h2>
+      <p>Wellbeing grows when I feel supported by people who listen, care, and stay present.</p>
+    </article>
+    <article class="panel">
+      <div class="frame" id="connection2">
+        <div class="placeholder" id="connection2ph"><strong>Photo Two</strong><span>Family, home, or meaningful space</span></div>
+        <input type="file" accept="image/*" onchange="loadImage(this, 'connection2', 'connection2ph', 'connection-2')">
+        <div class="actions"><button type="button" onclick="clearImage('connection2', 'connection2ph', 'connection-2')">Remove</button></div>
+      </div>
+      <h2>Belonging</h2>
+      <p>Feeling connected reminds me that wellbeing is not only individual, but also shared.</p>
+    </article>
+    <article class="panel">
+      <div class="frame" id="connection3">
+        <div class="placeholder" id="connection3ph"><strong>Photo Three</strong><span>A moment of kindness or care</span></div>
+        <input type="file" accept="image/*" onchange="loadImage(this, 'connection3', 'connection3ph', 'connection-3')">
+        <div class="actions"><button type="button" onclick="clearImage('connection3', 'connection3ph', 'connection-3')">Remove</button></div>
+      </div>
+      <h2>Community</h2>
+      <p>The people around me help shape the way I feel safe, encouraged, and emotionally strong.</p>
+    </article>
+  </section>
+  <div class="next">
+    <a href="/Users/ella/Documents/New project/nature.html">Back: Nature and Calm</a>
+    <a href="/Users/ella/Documents/New project/light.html">Next: Light and Hope</a>
+  </div>
+</main>
+<script>
+  ['connection-1','connection-2','connection-3'].forEach(function(key, index) {
+    const id = 'connection' + (index + 1);
+    restoreImage(id, id + 'ph', key);
+  });
+
+  function loadImage(input, frameId, placeholderId, key) {
+    const file = input.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(event) {
+      setImage(frameId, placeholderId, event.target.result);
+      localStorage.setItem(key, event.target.result);
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function setImage(frameId, placeholderId, src) {
+    const frame = document.getElementById(frameId);
+    const placeholder = document.getElementById(placeholderId);
+    if (placeholder) placeholder.style.display = 'none';
+    let img = frame.querySelector('img');
+    if (!img) {
+      img = document.createElement('img');
+      frame.insertBefore(img, frame.firstChild);
+    }
+    img.src = src;
+  }
+
+  function clearImage(frameId, placeholderId, key) {
+    const frame = document.getElementById(frameId);
+    const img = frame.querySelector('img');
+    const input = frame.querySelector('input[type="file"]');
+    const placeholder = document.getElementById(placeholderId);
+    if (img) img.remove();
+    if (input) input.value = '';
+    if (placeholder) placeholder.style.display = 'flex';
+    localStorage.removeItem(key);
+  }
+
+  function restoreImage(frameId, placeholderId, key) {
+    const saved = localStorage.getItem(key);
+    if (saved) setImage(frameId, placeholderId, saved);
+  }
+</script>
+</body>
+</html>
